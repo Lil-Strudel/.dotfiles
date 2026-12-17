@@ -1,0 +1,5 @@
+[arch]
+packages = [
+    "yubikey-manager",
+    { name = "ccid", hooks = { after_install = ["sudo", "systemctl", "enable", "--now", "pcscd.socket"] } },
+]

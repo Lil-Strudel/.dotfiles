@@ -1,0 +1,6 @@
+[apt]
+packages = [
+    "yubikey-manager",
+    "pcscd",
+    "libccid",
+]

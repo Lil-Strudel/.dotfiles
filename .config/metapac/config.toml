@@ -32,6 +32,7 @@ strudel-linux = [
     "arch/llm",
     "arch/apps",
     "arch/devices",
+    "arch/yubikey",
     "arch/railway",
 ]
 strudel-framework = [
@@ -56,6 +57,7 @@ strudel-framework = [
     "arch/llm",
     "arch/apps",
     "arch/devices",
+    "arch/yubikey",
     "arch/railway",
 ]
 strudel-rx = [
@@ -77,5 +79,6 @@ strudel-rx = [
     "debian/claude",
     "debian/llm",
     "debian/apps",
+    "debian/yubikey",
     "debian/work",
 ]
