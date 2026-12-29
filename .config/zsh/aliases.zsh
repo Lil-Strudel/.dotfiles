@@ -33,4 +33,9 @@ alias gsta='git stash'
 alias gstp='git stash pop'
 alias glog='git log --oneline --graph --decorate'
 
-alias llm='llama-server --models-preset ~/.config/llama.cpp/models.$HOST.ini'
+llm() {
+  local presets=~/.config/llama.cpp/models.$HOST.ini
+  local model=${1:-$(sed -n 's/^\[\(.*\)\]$/\1/p' $presets | fzf --height=~10)}
+  grep -qxF "[$model]" $presets || return 1
+  llama-server --models-max 1 --models-preset =(sed "/^\[$model\]$/a load-on-startup = true" $presets)
+}
