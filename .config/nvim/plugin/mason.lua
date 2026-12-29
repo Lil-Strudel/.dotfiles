@@ -9,6 +9,7 @@ local tools = {
     "rust-analyzer",
     "tailwindcss-language-server",
     "terraform-ls",
+    "typescript-language-server",
     "vtsls",
 
     "black",

@@ -1,5 +1,5 @@
 typeset -gU path
-path=(~/.local/bin $path)
+path=(~/.local/bin $path ~/.local/share/nvim/mason/bin)
 
 ZSH_AUTOSUGGEST_MANUAL_REBIND=1
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
