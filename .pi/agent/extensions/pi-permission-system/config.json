@@ -50,7 +50,11 @@
       "pulumi import *": "ask",
       "pulumi * import *": "ask",
       "pulumi state *": "ask",
-      "pulumi * state *": "ask"
+      "pulumi * state *": "ask",
+      "yadm clone *": "ask",
+      "yadm fetch *": "ask",
+      "yadm pull *": "ask",
+      "yadm push *": "ask"
     }
   }
 }
