@@ -1,6 +1,8 @@
 {
   "env": {
-    "DISABLE_AUTOUPDATER": "1"
+    "DISABLE_AUTOUPDATER": "1",
+    "FORCE_AUTOUPDATE_PLUGINS": "1",
+    "CLAUDE_CODE_SHELL": "/usr/bin/bash"
   },
   "attribution": {
     "commit": "",
@@ -21,8 +23,22 @@
     ],
     "ask": [
       "Bash(git push *)",
-      "Bash(git -C * push *)",
+      "Bash(git -C * push*)",
+      "Bash(git fetch *)",
+      "Bash(git -C * fetch*)",
+      "Bash(git pull *)",
+      "Bash(git -C * pull*)",
+      "Bash(git ls-remote *)",
+      "Bash(git -C * ls-remote*)",
+      "Bash(git clone *)",
+      "Bash(git submodule update *)",
+      "Bash(git -C * submodule update*)",
+      "Bash(git remote update *)",
+      "Bash(git remote show *)",
+      "Bash(gh repo clone *)",
+      "Bash(gh pr checkout *)",
       "Bash(gh pr create *)",
+      "Bash(gh pr merge *)",
       "Bash(terraform apply *)",
       "Bash(terraform * apply *)",
       "Bash(terraform destroy *)",
@@ -41,6 +57,18 @@
       "Bash(pulumi * import *)",
       "Bash(pulumi state *)",
       "Bash(pulumi * state *)",
+      "Bash(./pu up *)",
+      "Bash(./pu destroy *)",
+      "Bash(./pu refresh *)",
+      "Bash(./pu import *)",
+      "Bash(./pu state *)",
+      "Bash(./pu state-import *)",
+      "Bash(./pu state-move *)",
+      "Bash(./pu rename *)",
+      "Bash(./pu rm *)",
+      "Bash(./pu unprotect *)",
+      "Bash(./pu refresh-keys *)",
+      "Bash(./pu migrate-to-kms *)",
       "mcp__plugin_atlassian_atlassian__addGraphContext",
       "mcp__plugin_atlassian_atlassian__addOrEditJiraIssueComment",
       "mcp__plugin_atlassian_atlassian__createConfluenceContent",
@@ -72,10 +100,11 @@
     "command": "~/.claude/statusline.zsh"
   },
   "enabledPlugins": {
-    "workmux-status@workmux": true,
     "atlassian@claude-plugins-official": true,
     "slack@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": true
+    "gopls-lsp@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "workmux-status@workmux": true
   },
   "extraKnownMarketplaces": {
     "workmux": {
@@ -86,9 +115,6 @@
     }
   },
   "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "high"
-    },
     "claude-opus-5-6": {
       "effortLevel": "high"
     }

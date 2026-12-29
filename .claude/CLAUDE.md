@@ -1,3 +1,10 @@
+# Always
+
+- Never read or print secret values; use them only through env vars or files.
+- Database queries are read-only unless I say otherwise.
+- Keep PR bodies short.
+- Send messages as me, with no "sent from Claude".
+
 # Git
 
 - Write every commit message as a Conventional Commit.
@@ -14,13 +21,11 @@
 
 # Comments in code
 
-I follow Rob Pike ("Notes on Programming in C", Comments) and Jeff Atwood ("Coding Without Comments").
+Follow Rob Pike ("Notes on Programming in C") and Jeff Atwood ("Coding Without Comments").
 
-- Clear code with good names comes first. If code needs a comment to be understood, try rewriting it before commenting it.
-- Never write comments that restate what the code does. Comment only the non-obvious _why_: a constraint, a workaround, a surprising decision.
-- Comments go stale and mislead; fewer, accurate comments beat many.
-- Never litter code with comments, section banners or commented-out code.
-- Config files (dotfiles, YAML, TOML, tmux, zsh, etc.) get no comments at all.
+- If code needs a comment to be understood, rewrite it with clearer names and structure first.
+- Comment only the non-obvious _why_ (a constraint, a workaround, a surprising decision), never what the code does. Comments go stale, so fewer is better.
+- No section banners or commented-out code. No comments at all in config files (dotfiles, YAML, TOML, tmux, zsh, etc.).
 
 # Config work
 
@@ -29,10 +34,6 @@ When building or changing configs, interview first, then build. For every settin
 # Packages
 
 Packages are declared in metapac groups at `~/.config/metapac/groups/<distro>/*.toml` (`arch/` and `debian/`), one group per tool area. Arch (official or a clean AUR / `-bin` package with no build step) versus mise is case by case: mise is preferred for tools that need version management (node) or whose AUR package is poor (claude). metapac only accepts mise registry short names (`workmux`, not `github:raine/workmux`). zsh plugins are cloned by my own `plug` function in `~/.config/zsh/plug.zsh`, never installed as packages. `metapac sync` needs sudo, so ask me to run it.
-
-# Shell
-
-My shell is zsh. Wrap bash-specific commands in `bash -c '…'`, and never use `status` or `path` as variable names.
 
 # Memory
 
