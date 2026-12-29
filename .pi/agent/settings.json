@@ -1,0 +1,26 @@
+{
+  "lastChangelogVersion": "1.12.0",
+  "packages": [
+    "npm:@gotgenes/pi-permission-system@58.1.1",
+    {
+      "source": "npm:pi-code@1.10.5",
+      "extensions": [
+        "extensions/question.ts",
+        "extensions/todo.ts",
+        "extensions/subagent/index.ts",
+        "extensions/git-checkpoint.ts",
+        "extensions/background-bash.ts",
+        "extensions/status-line.ts"
+      ],
+      "skills": [],
+      "prompts": [],
+      "themes": []
+    },
+    "npm:pi-vim-editor@0.12.0"
+  ],
+  "defaultProvider": "llama.cpp",
+  "defaultModel": "obliterated",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@gotgenes/pi-permission-system@58.1.1\",\"scope\":\"user\"}": "58.1.1"
+  }
+}
