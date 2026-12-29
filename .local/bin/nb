@@ -49,15 +49,24 @@ require_connected() {
   fi
 }
 
-# netbird logout is deregister: it drops this peer from management, so it is
-# only the fallback when a plain login does not bring the session back.
+# netbird login starts its localhost callback listener only after the browser
+# command returns, and xdg-open under Hyprland runs a cold Chromium in the
+# foreground, so the browser is opened detached instead.
+sso_login() {
+  local line
+  netbird login --no-browser | while IFS= read -r line; do
+    printf '%s\n' "$line"
+    if [[ $line == https://* ]]; then
+      setsid -f xdg-open "$line" >/dev/null 2>&1
+    fi
+  done
+}
+
 relogin() {
-  if netbird login && netbird up && [[ $(daemon_status) == Connected ]]; then
-    return
+  if ! sso_login; then
+    echo "login did not finish, run nb up again" >&2
+    exit 1
   fi
-  echo "login did not restore the session, deregistering and logging in fresh" >&2
-  netbird deregister
-  netbird login
   netbird up
 }
 
@@ -234,7 +243,7 @@ case ${1:-status} in
   up) cmd_up ;;
   down) cmd_down ;;
   toggle) cmd_toggle ;;
-  login) netbird login ;;
+  login) sso_login ;;
   exit) cmd_exit "${2:-}" ;;
   menu) cmd_exit "" hyprlauncher ;;
   waybar) cmd_waybar ;;

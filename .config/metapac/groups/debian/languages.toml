@@ -6,7 +6,7 @@ packages = [
 
 [mise]
 packages = [
-    { name = "node", options = { version = "lts" } },
+    { name = "node", options = { version = "latest" } },
     { name = "pnpm", options = { version = "latest" } },
     { name = "terraform", options = { version = "latest" } },
     { name = "pulumi", options = { version = "latest" } },

@@ -117,8 +117,8 @@ The bootstrap handles what Debian makes harder than Arch:
 
 - **Hyprland comes from backports.** apt won't pick a backport over a stable version by itself, and Hyprland needs a newer `libxkbcommon` than stable has, so the script adds the backports source and pins that library to it. Go is pinned the same way.
 - **Ghostty and metapac aren't packaged.** Ghostty comes from [mkasberg/ghostty-ubuntu](https://github.com/mkasberg/ghostty-ubuntu)'s installer, and metapac is built with cargo. mise comes from its own apt repo through `extrepo`.
-- **Missing or too old in Debian:** Neovim, tree-sitter, Terraform, workmux and sesh come from mise, awww is built from source, the Nerd Font is downloaded, and Spotify and Slack are Flatpaks.
-- **The installer marks the whole base system as manually installed.** After the sync, every package no group declares is marked automatic, so `metapac unmanaged` stays useful. sesh is the one exception: metapac can't declare it, so it is always listed.
+- **Missing or too old in Debian:** Neovim, tree-sitter, Terraform, workmux, sesh and rainfrog come from mise, awww is built from source, the Nerd Font is downloaded, and Spotify and Slack are Flatpaks.
+- **The installer marks the whole base system as manually installed.** After the sync, every package no group declares is marked automatic, so `metapac unmanaged` stays useful. sesh and rainfrog are the exceptions: metapac can't declare them, so they are always listed.
 
 Two things are left to do by hand, in this order:
 
@@ -503,7 +503,7 @@ No framework. [`.zshrc`](/.config/zsh/.zshrc) is a list of `plug` lines and no l
 
 <br>
 
-Built for Neovim 0.12 with its built-in plugin manager, `vim.pack`. The lockfile is committed. [`init.lua`](/.config/nvim/init.lua) is four lines. Options, keymaps and autocmds live in `lua/config/`, and each plugin's setup lives in its own file in `plugin/`.
+Built for Neovim 0.12 with its built-in plugin manager, `vim.pack`. The lockfile isn't tracked, so each machine updates plugins on its own schedule. [`init.lua`](/.config/nvim/init.lua) is four lines. Options, keymaps and autocmds live in `lua/config/`, and each plugin's setup lives in its own file in `plugin/`.
 
 | Plugin | Why |
 |---|---|
@@ -685,7 +685,7 @@ Things that are about me or my hardware:
 
 - **Samsung G9 + NVIDIA: the screen won't come back after it turns off.** This is an [aquamarine 0.15 bug](https://github.com/hyprwm/aquamarine/issues/428). After the screen powers off, Hyprland hangs when the monitor reconnects, and only a hard power-off recovers. For now hypridle only locks and never turns the screen off. Also turn off *Auto Source Switch+* in the G9's menu. Once a fixed aquamarine ships, add the DPMS listener back to `hypridle.conf`.
 - **waybar's `hyprland/workspaces` module can't switch workspaces** with the Lua config, because it still sends old-style dispatch commands. The bar uses the generic `ext/workspaces` module instead.
-- **nvim-treesitter is archived.** The `main` branch still works on 0.12 and is pinned in the lockfile. It will need replacing eventually.
+- **nvim-treesitter is archived.** The `main` branch still works on 0.12. It will need replacing eventually.
 - **After `mise upgrade workmux`**, restart tmux (or run `workmux sidebar off && workmux sidebar on`). The sidebar hooks point at the old version's path.
 
 ## Windows side (dual boot)

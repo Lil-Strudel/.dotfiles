@@ -74,8 +74,9 @@ if [ "$ID" = debian ] && ! command -v swifteam >/dev/null; then
     mark_undeclared_auto
 fi
 
-# metapac's mise backend only accepts registry short names, and sesh has none.
+# metapac's mise backend only accepts registry short names, and sesh and rainfrog have none.
 command -v sesh >/dev/null || mise use --global aqua:joshmedeski/sesh
+command -v rainfrog >/dev/null || mise use --global github:achristmascarl/rainfrog
 
 # awww-daemon only compiles as part of its whole workspace, which cargo install can't build.
 if ! command -v awww-daemon >/dev/null; then

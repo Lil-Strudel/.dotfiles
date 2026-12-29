@@ -3,6 +3,9 @@
 - Write every commit message as a Conventional Commit.
 - Never add attribution of any kind to commits or pull requests: no `Co-Authored-By` trailers, no "Generated with Claude Code" lines.
 - For feature work, create a branch or worktree and commit freely. Ask before pushing or opening a pull request.
+- My GitHub SSH key lives on a YubiKey, so every git command that contacts a remote over SSH (`fetch`, `pull`, `push`, `clone`, `ls-remote`, submodule updates) blocks until I physically touch it. Tell me a touch is needed before running one, and never run one in the background, in a loop or in parallel.
+- Keep remote operations to a minimum: use local refs when they are fresh enough, and combine what you need into one command, since each connection is a separate touch.
+- If a remote command hangs, times out or fails with a signing or `Permission denied (publickey)` error, assume I missed the touch. Ask me before retrying; don't debug SSH, change the remote URL or switch to HTTPS to get around it.
 
 # Infrastructure as code
 
