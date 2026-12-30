@@ -1,0 +1,6 @@
+{
+  "name": "mochi",
+  "version": "0.1.0",
+  "description": "A tiny offline cat that lives above the prompt",
+  "types": "./types/index.d.ts"
+}

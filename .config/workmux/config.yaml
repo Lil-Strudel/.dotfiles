@@ -9,3 +9,8 @@ panes:
     percentage: 40
   - split: vertical
     percentage: 20
+
+status_icons:
+  working: "#[fg=#8ba4b0]=^•ω•^=#[fg=default]"
+  waiting: "#[fg=#c4b28a]=^°ω°^=?#[fg=default]"
+  done: "#[fg=#87a987]=^˘ω˘^=♡#[fg=default]"
