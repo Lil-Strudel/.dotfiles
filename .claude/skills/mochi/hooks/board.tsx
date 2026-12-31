@@ -1,7 +1,7 @@
 import type { ClientSurface } from 'claude-code'
 
 import type { Happening } from '../types'
-import { faceOf, spriteOf, stageOf, type Mood } from './cat'
+import { SPRITE_ROWS, faceOf, spriteOf, stageOf, type Mood, type Stage } from './cat'
 
 export type BoardProps = {
   fish: number
@@ -9,6 +9,8 @@ export type BoardProps = {
   isMuted: boolean
   isWorking: boolean
   isCompact: boolean
+  columns: number
+  rows: number
 }
 
 type Clock = { tick: number; seenCount: number; happenedAt: number; awakeAt: number }
@@ -19,7 +21,10 @@ const SPEECH_TICKS = 14
 const NAP_AFTER_TICKS = 600
 const LONG_AGO = -SPEECH_TICKS
 
-const SPRITE_WIDTH = 24
+const BUBBLE_FRAME = 4
+const BUBBLE_ROWS = 3
+const GAP_COLUMNS = 1
+const FRAMES_TO_MEASURE = 12
 const ORANGE = '#b6927b'
 const CREAM = '#c5c9c5'
 const EXTRA_COLORS: Record<Mood, string> = {
@@ -33,8 +38,16 @@ const EXTRA_COLORS: Record<Mood, string> = {
 }
 
 const CREAM_PARTS = /([•ω˘°≈≋]+)/
+const SPACES = /( +)/
 
 let isWorking = false
+
+const widthOf = (stage: Stage, mood: Mood): number =>
+  Math.max(
+    ...Array.from({ length: FRAMES_TO_MEASURE }, (_, tick) => spriteOf(stage, mood, tick))
+      .flat()
+      .map(({ fur, extra }) => extra.length + GAP_COLUMNS + fur.length),
+  )
 
 const moodAt = (clock: Clock, props: BoardProps): Mood => {
   if (props.latest && clock.tick - clock.happenedAt < ACT_TICKS) return props.latest.moment
@@ -70,35 +83,72 @@ export default function Board(props: BoardProps, surface: ClientSurface<Clock>) 
   const frame = sinceHappening < ACT_TICKS ? sinceHappening : clock.tick
   const isSpeaking = !props.isMuted && props.latest !== null && sinceHappening < SPEECH_TICKS
   const line = isSpeaking ? props.latest!.line : null
+  const stage = stageOf(props.fish)
+  // Measured over the whole animation, so the bubble beside the cat holds still while it plays.
+  const spriteWidth = Math.max(widthOf(stage, mood), line ? widthOf(stage, props.latest!.moment) : 0)
 
   if (props.isCompact) {
     return (
       <Box justifyContent="flex-end">
-        <Text wrap="truncate-end">
-          {line && <Text color={CREAM}>{`${line}  `}</Text>}
-          <Text color={ORANGE}>{faceOf(mood, frame)}</Text>
-        </Text>
+        {line && <Text color={CREAM} wrap="truncate-end">{line}</Text>}
+        {line && <Box width={2} />}
+        <Text color={ORANGE}>{faceOf(mood, frame)}</Text>
       </Box>
     )
   }
 
-  return (
-    <Box flexDirection="row" justifyContent="flex-end">
-      {line && (
-        <Box borderStyle="round" borderColor={ORANGE} paddingX={1} alignSelf="flex-start">
-          <Text color={CREAM} wrap="truncate-end">{line}</Text>
+  // Spaces become empty Boxes so the transcript behind the cat stays readable through its gaps.
+  const inked = (art: string, colorOf: (part: string) => string) =>
+    art.split(SPACES).map(run =>
+      SPACES.test(run) ? (
+        <Box width={run.length} />
+      ) : (
+        <Text>
+          {run.split(CREAM_PARTS).map(part => (
+            <Text color={colorOf(part)}>{part}</Text>
+          ))}
+        </Text>
+      ),
+    )
+
+  const cat = (
+    <Box flexDirection="column" flexShrink={0} width={spriteWidth}>
+      {spriteOf(stage, mood, frame).map(({ fur, extra }) => (
+        <Box flexDirection="row" justifyContent="flex-end" height={1}>
+          {inked(extra, () => EXTRA_COLORS[mood])}
+          <Box width={GAP_COLUMNS} />
+          {inked(fur, part => (CREAM_PARTS.test(part) ? CREAM : ORANGE))}
         </Box>
-      )}
-      <Box flexDirection="column" width={SPRITE_WIDTH}>
-        {spriteOf(stageOf(props.fish), mood, frame).map(({ fur, extra }) => (
-          <Text>
-            <Text color={EXTRA_COLORS[mood]}>{`${extra} `.padStart(SPRITE_WIDTH - fur.length)}</Text>
-            {fur.split(CREAM_PARTS).map(part => (
-              <Text color={CREAM_PARTS.test(part) ? CREAM : ORANGE}>{part}</Text>
-            ))}
-          </Text>
-        ))}
-      </Box>
+      ))}
+    </Box>
+  )
+  if (!line) return <Box justifyContent="flex-end">{cat}</Box>
+
+  const lineColumns = line.length + BUBBLE_FRAME
+  // Above, not beside: Claude Code caps the floating area at 40 columns, too few for most lines next to the cat.
+  const isAbove = SPRITE_ROWS + BUBBLE_ROWS <= props.rows
+  const bubble = (
+    <Box
+      borderStyle="round"
+      borderColor={ORANGE}
+      paddingX={1}
+      flexShrink={0}
+      alignSelf={isAbove ? 'flex-end' : 'flex-start'}
+      width={Math.min(lineColumns, isAbove ? props.columns : props.columns - spriteWidth)}
+    >
+      <Text color={CREAM} wrap="wrap">{line}</Text>
+    </Box>
+  )
+
+  return isAbove ? (
+    <Box flexDirection="column" alignItems="flex-end">
+      {bubble}
+      {cat}
+    </Box>
+  ) : (
+    <Box flexDirection="row" justifyContent="flex-end" alignItems="flex-end">
+      {bubble}
+      {cat}
     </Box>
   )
 }

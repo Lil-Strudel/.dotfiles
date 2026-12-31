@@ -4,6 +4,9 @@ export type Stage = 'kitten' | 'cat' | 'chonk'
 export type Mood = Moment | 'idle' | 'working' | 'nap'
 export type Row = { fur: string; extra: string }
 
+export const SPRITE_ROWS = 4
+export const SPRITE_WIDTH = 24
+
 const CAT_AT = 25
 const CHONK_AT = 100
 

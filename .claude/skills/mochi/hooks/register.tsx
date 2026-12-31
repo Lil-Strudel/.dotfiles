@@ -3,13 +3,11 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import type { Mochi, Moment } from '../types'
 import type { BoardProps } from './board'
-import { faceOf, growthOf, lineFor, momentOf, stageOf } from './cat'
+import { SPRITE_ROWS, SPRITE_WIDTH, faceOf, growthOf, lineFor, momentOf, stageOf } from './cat'
 
 const NEWBORN: Mochi = { fish: 0, isMuted: false, isHidden: false, latest: null }
 const cat = atom({ plugin: 'mochi', key: 'cat' } as const, NEWBORN)
 
-const SPRITE_ROWS = 4
-const SPRITE_AND_BUBBLE_COLUMNS = 66
 const STORE_ATTEMPTS = 5
 
 const HELP = '/mochi [pet | mute | unmute | hide | show]'
@@ -113,13 +111,33 @@ export const register: Register = on => {
     return {}
   })
 
+  on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
+    const { fish, latest, isMuted, isHidden } = await read($, cat)
+    if (e.surface !== 'terminal' || isHidden) return next(e)
+
+    const { Box, Client } = $.ui.resolve(e)
+    const columns = e.props.floatColumns
+    const rows = e.props.floatRows
+    const isCompact = rows < SPRITE_ROWS || columns < SPRITE_WIDTH
+    const props: BoardProps = { fish, latest, isMuted, isWorking: e.props.isWorking, isCompact, columns, rows }
+
+    // A zero-width cell takes no room from the prompt; the floating Box paints over the transcript instead.
+    return (
+      <Box width={0}>
+        <Box position="absolute" anchor="above" right={0} width={columns}>
+          <Client key="mochi" module="./board.tsx" width={columns} props={props} />
+        </Box>
+      </Box>
+    )
+  })
+
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     const { fish, latest, isMuted, isHidden } = await read($, cat)
-    if (e.surface !== 'terminal' || isHidden || e.props.hasSurvey) return next(e)
+    const isFloating = e.viewport?.isFullscreen === true
+    if (e.surface !== 'terminal' || isFloating || isHidden || e.props.hasSurvey) return next(e)
 
     const { Client } = $.ui.resolve(e)
-    const isCompact = e.props.maxRows < SPRITE_ROWS || e.props.bodyColumns < SPRITE_AND_BUBBLE_COLUMNS
-    const props: BoardProps = { fish, latest, isMuted, isWorking: e.props.isWorking, isCompact }
+    const props: BoardProps = { fish, latest, isMuted, isWorking: e.props.isWorking, isCompact: true, columns: 0, rows: 0 }
 
     return <Client key="mochi" module="./board.tsx" width={e.props.bodyColumns} props={props} />
   })
