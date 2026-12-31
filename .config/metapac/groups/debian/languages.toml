@@ -11,4 +11,6 @@ packages = [
     { name = "terraform", options = { version = "latest" } },
     { name = "pulumi", options = { version = "latest" } },
     { name = "aws-cli", options = { version = "latest" } },
+    { name = "buf", options = { version = "latest" } },
+    { name = "just", options = { version = "latest" } },
 ]

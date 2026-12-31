@@ -4,4 +4,6 @@ packages = [
     { name = "k9s", options = { version = "latest" } },
     { name = "helm", options = { version = "latest" } },
     { name = "yq", options = { version = "latest" } },
+    { name = "kind", options = { version = "latest" } },
+    { name = "cosign", options = { version = "latest" } },
 ]
